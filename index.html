@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GCSE Media Studies: Ultimate Dark Mode Revision</title>
+    <style>
+        :root {
+            --bg-dark: #0f172a;
+            --bg-card: #1e293b;
+            --text-main: #e2e8f0;
+            --text-muted: #94a3b8;
+            --accent-blue: #3b82f6;
+            --accent-pink: #ec4899;
+            --accent-green: #10b981;
+            --accent-purple: #8b5cf6;
+            --accent-yellow: #f59e0b;
+            --accent-red: #ef4444;
+            --border: #334155;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        /* --- Header & Nav --- */
+        header {
+            background: rgba(15, 23, 42, 0.95);
+            padding: 2rem 1rem;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.2rem;
+            background: linear-gradient(to right, var(--accent-blue), var(--accent-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        nav {
+            margin-top: 1rem;
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        nav button {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            padding: 0.5rem 1rem;
+            border-radius: 99px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+        }
+
+        nav button:hover, nav button.active {
+            background: var(--accent-blue);
+            color: white;
+            border-color: var(--accent-blue);
+        }
+
+        /* --- Main Content --- */
+        main {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            margin-top: 3rem;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 0.5rem;
+        }
+
+        .section-header h2 {
+            margin: 0;
+            font-size: 1.8rem;
+            color: var(--text-main);
+        }
+
+        .tag {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            margin-left: 1rem;
+            font-weight: bold;
+        }
+
+        /* --- Grid & Cards --- */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+            border-color: var(--accent-blue);
+        }
+
+        .card-header {
+            padding: 1rem 1.5rem;
+            background: rgba(255,255,255,0.03);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-header h3 { margin: 0; font-size: 1.2rem; }
+        
+        .card-content { padding: 1.5rem; }
+
+        /* --- Q&A Styling --- */
+        .qa-box {
+            margin-bottom: 1.2rem;
+            border-left: 3px solid var(--border);
+            padding-left: 1rem;
+        }
+
+        .qa-question {
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 0.4rem;
+            display: block;
+        }
+
+        .qa-answer {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            cursor: pointer;
+            filter: blur(6px);
+            transition: filter 0.3s ease, color 0.3s ease;
+            user-select: none;
+            background: rgba(255,255,255,0.05);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+        }
+
+        .qa-answer:hover, .qa-answer.revealed {
+            filter: blur(0);
+            background: transparent;
+            color: var(--text-main);
+        }
+
+        /* --- Specific Category Colors --- */
+        .cat-music .qa-box { border-left-color: var(--accent-pink); }
+        .cat-film .qa-box { border-left-color: var(--accent-red); }
+        .cat-tv .qa-box { border-left-color: var(--accent-purple); }
+        .cat-game .qa-box { border-left-color: var(--accent-green); }
+        .cat-ads .qa-box { border-left-color: var(--accent-yellow); }
+        .cat-social .qa-box { border-left-color: var(--accent-blue); }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 3rem;
+            color: var(--text-muted);
+            border-top: 1px solid var(--border);
+            margin-top: 4rem;
+        }
+        
+        .hint-text {
+            font-size: 0.8rem;
+            text-align: center;
+            color: var(--text-muted);
+            margin-top: 1rem;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>GCSE Media Revision</h1>
+    <nav>
+        <button class="active" onclick="filter('all')">All</button>
+        <button onclick="filter('cat-core')">Core Theory</button>
+        <button onclick="filter('cat-music')">Music</button>
+        <button onclick="filter('cat-film')">Film</button>
+        <button onclick="filter('cat-tv')">TV</button>
+        <button onclick="filter('cat-game')">Gaming</button>
+        <button onclick="filter('cat-ads')">Ads</button>
+        <button onclick="filter('cat-social')">Social</button>
+    </nav>
+</header>
+
+<main>
+
+    <div class="card-group cat-core">
+        <div class="section-header">
+            <h2>Core Knowledge & Theory</h2>
+            <span class="tag" style="background:var(--accent-blue); color:white;">Paper 1 & 2</span>
+        </div>
+        <div class="grid">
+            <div class="card">
+                <div class="card-header"><h3>Narrative Theory</h3></div>
+                <div class="card-content">
+                    <div class="qa-box">
+                        <span class="qa-question">Todorov's Equilibrium</span>
+                        <span class="qa-answer">1. Equilibrium (Balance) → 2. Disruption (Problem) → 3. Recognition → 4. Repair (Attempt to fix) → 5. New Equilibrium.</span>
+                    </div>
+                    <div class="qa-box">
+                        <span class="qa-question">Propp's Character Roles</span>
+                        <span class="qa-answer">Hero (Quest), Villain (Blocker), Princess (Prize), Donor (Gives item), Dispatcher (Sends hero), Helper (Sidekick), False Hero.</span>
+                    </div>
+                    <div class="qa-box">
+                        <span class="qa-question">Barthes' Codes</span>
+                        <span class="qa-answer">Enigma Codes (Mysteries/Questions used to hook audience) & Action Codes (Events that drive the plot forward).</span>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header"><h3>Audience Theory</h3></div>
+                <div class="card-content">
+                    <div class="qa-box">
+                        <span class="qa-question">Uses & Gratifications (Blumler & Katz)</span>
+                        <span class="qa-answer">PIES: Personal Identity (Relating to characters), Information (Learning), Entertainment (Escapism), Social Interaction (Talking about it).</span>
+                    </div>
+                    <div class="qa-box">
+                        <span class="qa-question">Stuart Hall's Reception Theory</span>
+                        <span class="qa-answer">Dominant (Agrees with message), Negotiated (Agrees with parts), Oppositional (Rejects message entirely).</span>
+                    </div>
+                    <div class="qa-box">
+                        <span class="qa-question">Demographics (NRS Social Grade)</span>
+                        <span class="qa-answer">A/B (Upper/Middle Class), C1/C2 (Lower Middle/Skilled Working), D/E (Working Class/Unemployed).</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card-group cat-music">
+        <div class="section-header">
+            <h2 style="color:var(--accent-pink)">Music Industry</h2>
+            <span class="tag" style="background:var(--accent-pink); color:white;">Paper 1</span>
+        </div>
+        <div class="grid">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Arctic Monkeys</h3>
+                    <small style="color:var(--text-muted)">I Bet You Look Good on the Dancefloor (2005)</small>
+                </div>
+                <div class="card-content">
+                    <div class="qa-box">
+                        <span class="qa-question">Industry Context</span>
+                        <span class="qa-answer">Independent (Domino Records). Used viral marketing on MySpace (audience sharing) to build hype before release. Rejected "Top of the Pops".</span>
+                    </div>
+                    <div class="qa-box">
+                        <span class="qa-question">Media Language (Visuals)</span>
+                        <span class="qa-answer">"Old Grey Whistle Test" (70s/80s) aesthetic. Vintage cameras. Performance-based. Reel-to-reel tape. 4:3 aspect ratio.</span>
+                    </div>
+                    <div class="qa-box">
+                        <span class="qa-question">Representation</span>
+                        <span class="qa-answer">Authentic "Northern Lads". Jeans/T-shirts (Anti-star). Alex Turner: "Don't believe the hype". Rejects manufactured pop.</span>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <h3>Blackpink</h3>
+                    <small style="color:var(--text-muted)">How You Like That (2020)</small>
+                </div>
+                <div class="card-content">
+                    <div class="qa-box">
+                        <span class="qa-question">Industry Context</span>
+                        <span class="qa-answer">YG Entertainment (Conglomerate). "Idol" system (Manufactured). High budget. Global "Hallyu" wave. Mass YouTube records.</span>
+                    </div>
+                    <div class="qa-box">
+                        <span class="qa-question">Media Language</span>
+                        <span class="qa-answer">Glossy, high production value. Fast editing. CGI. Multiple set changes (Trojan Horse, Snow, Jungle). Hybrid of Korean/Western codes.</span>
+                    </div>
+                    <div class="qa-box">
+                        <span class="qa-question">Representation (Girl Crush)</span>
+                        <span class="qa-answer">Empowerment + Beauty. "Look at you, now look at me". Mix of feminine (fashion) and masculine (aggression/power) traits.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card-group cat-film">
+        <div class="section-header">
+            <h2 style="color:var(--accent-red)">Film Industry</h2>
+            <span class="tag" style="background:var(--accent-red); color:white;">Paper 1</span>
+        </div>
+        <div class="grid">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Black Widow (2021)</h3>
+                    <small style="color:var(--text-muted)">Disney / Marvel Studios</small>
+                </div>
+                <div class="card-content">
+                    <div class="qa-box">
+                        <span class="qa-question">Production & Budget</span>
+                        <span class="qa-answer">High Budget ($200m+). Produced by Marvel Studios (Subsidiary of Disney). Part of the MCU Franchise (guaranteed audience).</span>
+                    </div>
+                    <div class="qa-box">
+                        <span class="qa-question">Distribution Strategy</span>
+                        <span class="qa-answer">Simultaneous Release: Cinemas + Disney+ Premier Access (due to COVID-19). controversial (Scarlett Johansson lawsuit).</span>
+                    </div>
+                    <div class="qa-box">
+                        <span class="qa-question">Marketing (Synergy)</span>
+                        <span class="qa-answer">360-degree marketing. Super Bowl trailers, Fortnite tie-ins, Lego sets, Interviews. Utilizes "Star Power".</span>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <h3>I, Daniel Blake (2016)</h3>
+                    <small style="color:var(--text-muted)">Ken Loach / Sixteen Films</small>
+                </div>
+                <div class="card-content">
+                    <div class="qa-box">
+                        <span class="qa-question">Production & Context</span>
+                        <span class="qa-answer">Independent British film. Funded by BFI & BBC Films. Budget ~£2m. Directed by Ken Loach (Social Realist Auteur).</span>
+                    </div>
+                    <div class="qa-box">
+                        <span class="qa-question">Marketing Strategy</span>
+                        <span class="qa-answer">Grassroots/Guerrilla marketing. "We Are All Daniel Blake" projected on Houses of Parliament. Free community screenings. Political activism.</span>
+                    </div>
+                    <div class="qa-box">
+                        <span class="qa-question">Target Audience</span>
+                        <span class="qa-answer">Niche/Sophisticated audience. Left-wing political leanings. Fans of social realism. C1, C2, D, E demographics.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card-group cat-tv">
+        <div class="section-header">
+            <h2 style="color:var(--accent-purple)">Television</h2>
+            <span class="tag" style="background:var(--accent-purple); color:white;">Paper 2</span>
+        </div>
+        <div class="grid">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Doctor Who (1963)</h3>
+                    <small style="color:var(--text-muted)">An Unearthly Child</small>
+                </div>
+                <div class="card-content">
+                    <div class="qa-box">
+                        <span class="qa-question">Industry Context</span>
+                        <span class="qa-answer">BBC (Public Service Broadcaster). Remit: "Inform, Educate, Entertain". Low budget. Live-to-tape recording.</span>
+                    </div>
+                    <div class="qa-box">
+                        <span class="qa-question">Media Language</span>
+                        <span class="qa-answer">4:3 Aspect Ratio (B&W). Multi-camera setup. Electronic music (Delia Derbyshire). Sci-Fi codes (TARDIS, Aliens).</span>
+                    </div>
+                    <div class="qa-box">
+                        <span class="qa-question">Representation (1960s)</span>
+                        <span class="qa-answer">Susan: "Unearthly" but screams/passive (Damsel). Men (Doctor/Ian): Active, intelligent, authoritative.</span>
+                    </div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <h3>His Dark Materials (2020)</h3>
+                    <small style="color:var(--text-muted)">BBC / HBO</small>
+                </div>
+                <div class="card-content">
+                    <div class="qa-box">
+                        <span class="qa-question">Industry Context</span>
+                        <span class="qa-answer">Co-production (BBC & HBO). High budget (~£50m). Global distribution. Allows BBC to compete with Netflix/Amazon.</span>
+                    </div>
+                    <div class="qa-box">
+                        <span class="qa-question">Media Language</span>
+                        <span class="qa-answer">Cinematic visuals. CGI Daemons. Hybrid Genre: Fantasy / Steampunk / Teen Drama. High-end lighting and set design.</span>
+                    </div>
+                    <div class="qa-box">
+                        <span class="qa-question">Representation</span>
+                        <span class="qa-answer">Lyra: Active hero, brave, subversive (untidy/fighter). Magisterium: Critique of religious authority/control.</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card-group cat-game">
+        <div class="section-header">
+            <h2 style="color:var(--accent-green)">Video Games</h2>
+            <span class="tag" style="background:var(--accent-green); color:white;">Paper 1/2</span>
+        </div>
+        <div class="grid">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Lara Croft Go (2015)</h3>
+                    <small style="color:var(--text-muted)">Square Enix Montreal</small>
+                </div>
+                <div class="card-content">
+                    <div class="qa-box">
+                        <span class="qa-question">Industry & Platform</span>
+                        <span class="qa-answer">Mobile Game (App Store). Turn-based puzzle. Freemium model. Franchise: Tomb Raider (Brand recognition).</span>
+                    </div>
+                    <div class="qa-box">
+                        <span class="qa-question">Evolution of Lara</span>
+                        <span class="qa-answer">1996: "Cyberbimbo", exaggerated curves, Male Gaze. <br>2015 (Go): Stylized, proportional, focus on skill/acrobatics, not sex appeal.</span>
+                    </div>
+                    <div class="qa-box">
+                        <span class="qa-question">Audience Engagement</span>
+                        <span class="qa-answer">Casual gamers (Mobile). "Snackable" content (short levels). Participatory media (sharing scores/solutions).</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card-group cat-ads">
+        <div class="section-header">
+            <h2 style="color:var(--accent-yellow)">Advertising</h2>
+            <span class="tag" style="background:var(--accent-yellow); color:white;">Paper 1</span>
+        </div>
+        <div class="grid">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Galaxy Chocolate (2014)</h3>
+                    <small style="color:var(--text-muted)">TV Ad</small>
+                </div>
+                <div class="card-content">
+                    <div class="qa-box">
+                        <span class="qa-question">Persuasion Techniques</span>
+                        <span class="qa-answer">Nostalgia (1950s setting). Intertextuality ("Roman Holiday"). Celebrity Endorsement (CGI Audrey Hepburn). Song: "Moon River".</span>
+                    </div>
+                    <div class="qa-box">
+                        <span class="qa-question">Visual Codes</span>
+                        <span class="qa-answer">Silk/Chocolate metaphor (Smooth). Soft lighting. Audrey's eyes (Direct Address). Brand colour (Brown/Gold).</span>
+                    </div>
+                    <div class="qa-box">
+                        <span class="qa-question">Representation</span>
+                        <span class="qa-answer">Traditional Femininity (Passive beauty?) vs Empowerment (She chooses the chocolate and the car driver, not the bus).</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card-group cat-social">
+        <div class="section-header">
+            <h2 style="color:var(--accent-blue)">Social Media</h2>
+            <span class="tag" style="background:var(--accent-blue); color:white;">Paper 1/2</span>
+        </div>
+        <div class="grid">
+            <div class="card">
+                <div class="card-header">
+                    <h3>Marcus Rashford</h3>
+                    <small style="color:var(--text-muted)">Online Activism</small>
+                </div>
+                <div class="card-content">
+                    <div class="qa-box">
+                        <span class="qa-question">Context</span>
+                        <span class="qa-answer">Campaign: #FreeSchoolMeals. Challenged Gov policy during COVID. "Saint Marcus". Working-class background.</span>
+                    </div>
+                    <div class="qa-box">
+                        <span class="qa-question">Media Language</span>
+                        <span class="qa-answer">Monochrome (B&W) photos = serious/iconic. Mix of polished PR posts and authentic "Notes app" screenshots. Direct Address.</span>
+                    </div>
+                    <div class="qa-box">
+                        <span class="qa-question">Representation</span>
+                        <span class="qa-answer">Subverts "greedy footballer" stereotype. "Man of the people". Influencer for social change (Activist).</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</main>
+
+<footer>
+    <p>GCSE Media Studies Revision Hub</p>
+    <p style="font-size: 0.8rem; opacity: 0.6;">Content based on 2024/2025 Revision Booklets</p>
+</footer>
+
+<script>
+    // Blur Reveal Logic
+    document.querySelectorAll('.qa-answer').forEach(item => {
+        item.addEventListener('click', event => {
+            item.classList.toggle('revealed');
+        });
+    });
+
+    // Navigation Filtering
+    function filter(category) {
+        // Update Buttons
+        document.querySelectorAll('nav button').forEach(btn => btn.classList.remove('active'));
+        event.target.classList.add('active');
+
+        // Filter Content
+        const groups = document.querySelectorAll('.card-group');
+        groups.forEach(group => {
+            if (category === 'all') {
+                group.style.display = 'block';
+            } else {
+                if (group.classList.contains(category)) {
+                    group.style.display = 'block';
+                } else {
+                    group.style.display = 'none';
+                }
+            }
+        });
+    }
+</script>
+
+</body>
+</html>
